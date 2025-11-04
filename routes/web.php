@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\GenreController; // Good practice to have this if you plan to manage genres
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -13,27 +15,20 @@ use App\Http\Controllers\BookController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-Route::post('/book', function () {
-    return view('book');
-});
-
-// Route to PROCESS the submitted form data
-Route::post('/books', [BookController::class, 'store'])->name('books.store');
-
+// Book Routes
 Route::get('/books', [BookController::class, 'index'])->name('books.index');
-
-
-// Route to SHOW the "create book" form -NOT WORKING
 Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
-
-// Add this new route for show
+Route::post('/books', [BookController::class, 'store'])->name('books.store');
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
+Route::get('/books/{book}/edit', [BookController::class, 'edit'])->name('books.edit');
+Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
+Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
 
-Route::get('/books/{book}', [BookController::class, 'app'])->name('books.app');
+// You could also use the single line below, which does the same thing as all the lines above!
+// Route::resource('books', BookController::class);
 
 
+// Root URL - redirects to the books list
+Route::get('/', function () {
+    return redirect()->route('books.index');
+});

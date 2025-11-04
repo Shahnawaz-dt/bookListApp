@@ -1,43 +1,35 @@
-{{-- resources/views/books/show.blade.php --}}
-
-@extends('layouts.app')
-
-@section('title', $book->title)
-
-@section('content')
-    <div class="bg-white p-8 rounded-lg shadow-md">
-        <h1 class="text-4xl font-bold mb-4">{{ $book->title }}</h1>
-        <p class="text-xl text-gray-600 mb-2"><strong>Author:</strong> {{ $book->author }}</p>
-        <p class="text-lg text-gray-500 mb-4">
-            <strong>Genre:</strong>
-            @if($book->genre)
-                {{ $book->genre->name }}
-            @else
-                Not specified
-            @endif
-        </p>
-        <p class="text-sm text-gray-400">Added on: {{ $book->created_at->format('F j, Y') }}</p>
-
-        <hr class="my-6">
-
-        <!-- Action Buttons -->
-        <div class="space-x-4">
-            <a href="{{ route('books.edit', $book->id) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">
-                Edit Book
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'My Book Library')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+    <header class="bg-blue-600 text-white shadow-md">
+        <nav class="container mx-auto p-4 flex justify-between items-center">
+            <a href="{{ route('books.index') }}" class="text-2xl font-bold">Book Library</a>
+            <a href="{{ route('books.create') }}" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded font-semibold">
+                Create a New Book
             </a>
+        </nav>
+    </header>
 
-            <form action="{{ route('books.destroy', $book->id) }}" method="POST" class="inline-block">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded"
-                        onclick="return confirm('Are you sure you want to delete this book?')">
-                    Delete Book
-                </button>
-            </form>
-        </div>
+    <main class="container mx-auto p-4">
+        <!-- Flash Messages -->
+        @if(session('success'))
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-4" role="alert">
+                <span class="block sm:inline">{{ session('success') }}</span>
+            </div>
+        @endif
 
-        <hr class="my-6">
+        <!-- Page Content -->
+        @yield('content')
+    </main>
 
-        <a href="{{ route('books.index') }}" class="text-blue-600 hover:underline">&larr; Back to all books</a>
-    </div>
-@endsection
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; {{ date('Y') }} My Book Library. All rights reserved.</p>
+    </footer>
+</body>
+</html>

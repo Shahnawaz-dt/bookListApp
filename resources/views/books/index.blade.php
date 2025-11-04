@@ -1,44 +1,27 @@
-resources/views/posts/create.blade.php
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create a New Book</title>
-    <!-- You can add a CSS framework like Tailwind or Bootstrap here -->
-</head>
-<!-- <body>
-    <h1>Create a New Post</h1>
+@section('title', 'All Books')
 
-    <form action="{{ route('books.store') }}" method="POST">
-        @csrf  <!-- This is a required security token -->
-        <a href="{{ route('books.create') }}" class="...">Create a New Post</a>
+@section('content')
+    <h1 class="text-3xl font-bold mb-6">All Books</h1>
 
-        <!-- <button type="submit">Create Book</button>
-    </form> --> -->
-
-<h1>Books List</h1>
-
-<a href="{{ route('books.create') }}">Create a New Book</a>
-
-<hr>
-
-@if(isset($books) && count($books) > 0)
-    <ul>
-        @foreach($books as $book)
-            <!-- Instead of just the title, make it a link -->
-            <li>
-                <a href="{{ route('books.show', $book->id) }}">
-                    {{ $book->title }}
-                </a>
-                by {{ $book->author }}
-            </li>
-        @endforeach
-    </ul>
-@else
-    <p>No books found.</p>
-@endif
-
-</body>
-</html>
+    @if(isset($books) && $books->count() > 0)
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($books as $book)
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-xl font-semibold mb-2">
+                        <a href="{{ route('books.show', $book->id) }}" class="text-blue-600 hover:underline">
+                            {{ $book->title }}
+                        </a>
+                    </h2>
+                    <p class="text-gray-600">by {{ $book->author }}</p>
+                    @if($book->genre)
+                        <p class="text-sm text-gray-500 mt-2">Genre: {{ $book->genre->name }}</p>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    @else
+        <p class="text-gray-500">No books found. Why not <a href="{{ route('books.create') }}" class="text-blue-600 hover:underline">create one</a>?</p>
+    @endif
+@endsection

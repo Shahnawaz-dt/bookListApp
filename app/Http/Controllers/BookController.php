@@ -11,11 +11,11 @@ class BookController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $books = Book::with('genre')->latest()->get();
-        return view('books.index', compact('books'));
-    }
+   public function index()
+{
+    $books = Book::with('genre')->latest()->get();
+    return view('books.index', compact('books'));
+}
 
     /**
      * Show the form for creating a new resource.
