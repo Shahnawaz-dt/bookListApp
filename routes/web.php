@@ -34,3 +34,6 @@ Route::get('/books/create', [BookController::class, 'create'])->name('books.crea
 // Add this new route for show
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
 
+Route::get('/books/{book}', [BookController::class, 'app'])->name('books.app');
+
+

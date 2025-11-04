@@ -1,4 +1,4 @@
-
+<!-- resources/views/books/create.blade.php -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,19 +7,33 @@
     <title>Create a New Book</title>
     <!-- You can add a CSS framework like Tailwind or Bootstrap here -->
 </head>
-<body>
-    <h1>Create a New Book</h1>
+<form action="{{ route('books.store') }}" method="POST">
+    @csrf
 
-    <form action="{{ route('books.store') }}" method="POST">
-        <h1>Title</h1>
-        <input type="text" id="title" name="title"> <br>
-        <h1>Author</h1>
-        <input type="text" id="author" name="author">
-        @csrf  <!-- This is a required security token -->
-        <br>
+    <!-- Title Field -->
+    <div>
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="{{ old('title') }}">
+    </div>
 
-        <button type="submit">Create Book</button>
-    </form>
+    <!-- Author Field -->
+    <div>
+        <label for="author">Author</label>
+        <input type="text" id="author" name="author" value="{{ old('author') }}">
+    </div>
 
-</body>
-</html>
+    <!-- Genre Dropdown -->
+    <div>
+        <label for="genre_id">Genre</label>
+        <select name="genre_id" id="genre_id">
+            <option value="">Select a Genre</option>
+            @foreach($genres as $genre)
+                <option value="{{ $genre->id }}" {{ old('genre_id') == $genre->id ? 'selected' : '' }}>
+                    {{ $genre->name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>

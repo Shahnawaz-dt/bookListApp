@@ -1,56 +1,87 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Http\Controllers\BookController;
+
 use App\Models\Book;
+use App\Models\Genre;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    //
-/**
-     * Show the form for creating a new book.
+    /**
+     * Display a listing of the resource.
      */
-
     public function index()
     {
-        // Get all books from the database
-        $books = Book::all();
-
-        // Pass the books to the view
+        $books = Book::with('genre')->latest()->get();
         return view('books.index', compact('books'));
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
-        return view('books.create');
+        $genres = Genre::all();
+        return view('books.create', compact('genres'));
     }
 
     /**
-     * Store a newly created book in storage.
+     * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        // Validate the incoming request data
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
-            
+            'genre_id' => 'required|exists:genres,id',
         ]);
 
-        // Create a new book in the database
         Book::create($validated);
 
-        // Redirect to a success page (e.g., the list of books)
         return redirect()->route('books.index')->with('success', 'Book created successfully!');
     }
+
+    /**
+     * Display the specified resource.
+     */
     public function show(Book $book)
     {
-        // Laravel automatically finds the book by its ID using "Route Model Binding".
-        // No need for Book::find($id);
-        
         return view('books.show', compact('book'));
     }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Book $book)
+    {
+        $genres = Genre::all();
+        return view('books.edit', compact('book', 'genres'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Book $book)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'author' => 'required|string|max:255',
+            'genre_id' => 'required|exists:genres,id',
+        ]);
+
+        $book->update($validated);
+
+        return redirect()->route('books.show', $book->id)->with('success', 'Book updated successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Book $book)
+    {
+        $book->delete();
+
+        return redirect()->route('books.index')->with('success', 'Book deleted successfully!');
+    }
 }
-
-
