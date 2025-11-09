@@ -22,6 +22,8 @@
             <a href="{{ route('books.index') }}" class="btn btn-primary">Book Library</a>
             <a href="{{ route('home') }}" class="btn btn-primary">Home </a>
             <a href="{{ route('books.create') }}" class="btn btn-primary">Create a book </a>
+            <a href="{{ route('books.inventory') }}" class="btn btn-primary">inventory</a>
+            
             
         </nav>
     </header>

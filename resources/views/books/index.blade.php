@@ -3,9 +3,12 @@
 @section('title', 'All Books')
 
 @section('content')
+    <div class="container py-5">
+    <div class="row justify-content-center">
     <h1 class="text-3xl font-bold mb-6">All Books</h1>
 
     @if(isset($books) && $books->count() > 0)
+   
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($books as $book)
                 <div class="bg-white p-6 rounded-lg shadow-md">
@@ -20,6 +23,8 @@
                     @endif
                 </div>
             @endforeach
+        </div>
+        </div>
         </div>
     @else
         <p class="text-gray-500">No books found. Why not <a href="{{ route('books.create') }}" class="text-blue-600 hover:underline">create one</a>?</p>

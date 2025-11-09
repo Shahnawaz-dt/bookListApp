@@ -23,9 +23,22 @@ class BookController extends Controller
         return view('layouts.home', compact('books'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    //    public function inventory()
+    // {
+    //     $books = Book::with('genre')->latest()->get();
+    //     return view('books.inventory', compact('books'));
+    // }
+
+    // /**
+public function inventory()
+{
+    // Example: show a list of books with quantity info
+    $books = Book::all();
+    return view('books.inventory', compact('books'));
+}
+
+    //   Show the form for creating a new resource.
+    //  */
     public function create()
     {
         $genres = Genre::all();

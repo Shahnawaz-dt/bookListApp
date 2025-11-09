@@ -25,6 +25,8 @@ Route::put('/books/{book}', [BookController::class, 'update'])->name('books.upda
 Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
 Route::get('/home', [BookController::class, 'home'])->name('home');
 
+Route::get('/books/inventory', [BookController::class, 'inventory'])->name('books.inventory');
+
 // You could also use the single line below, which does the same thing as all the lines above!
 // Route::resource('books', BookController::class);
 
