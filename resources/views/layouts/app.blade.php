@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Optional: your custom CSS -->
+<link href="{{ asset('css/style.css') }}" rel="stylesheet">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'My Book Library')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @section('title', 'Home Page')
+
+    @section('content')
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
     <header class="bg-blue-600 text-white shadow-md">
         <nav class="container mx-auto p-4 flex justify-between items-center">
-            <a href="{{ route('books.index') }}" class="text-2xl font-bold">Book Library</a>
-            <a href="{{ route('books.create') }}" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded font-semibold">
-                Create a New Book
-            </a>
+            <a href="{{ route('books.index') }}" class="btn btn-primary">Book Library</a>
+            <a href="{{ route('home') }}" class="btn btn-primary">Home </a>
+            <a href="{{ route('books.create') }}" class="btn btn-primary">Create a book </a>
+            
         </nav>
     </header>
 
@@ -31,5 +41,8 @@
     <footer class="bg-gray-800 text-white text-center p-4 mt-8">
         <p>&copy; {{ date('Y') }} My Book Library. All rights reserved.</p>
     </footer>
+    <!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

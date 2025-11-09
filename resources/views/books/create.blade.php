@@ -2,39 +2,60 @@
 
 @section('title', 'Create a New Book')
 
+@section('home', 'Back to Home')
+
 @section('content')
-    <h1 class="text-3xl font-bold mb-6">Create a New Book</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h2 class="text-center mb-4 fw-bold text-primary">Create a New Book</h2>
 
-    <form action="{{ route('books.store') }}" method="POST" class="bg-white p-6 rounded-lg shadow-md">
-        @csrf
+                    <form action="{{ route('books.store') }}" method="POST">
+                        @csrf
 
-        <div class="mb-4">
-            <label for="title" class="block text-gray-700 text-sm font-bold mb-2">Title</label>
-            <input type="text" id="title" name="title" value="{{ old('title') }}" required
-                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-semibold">Title</label>
+                            <input type="text" id="title" name="title" 
+                                   class="form-control form-control-lg" 
+                                   placeholder="Enter book title" required>
+                        </div>
+
+                        <!-- Author -->
+                        <div class="mb-3">
+                            <label for="author" class="form-label fw-semibold">Author</label>
+                            <input type="text" id="author" name="author" 
+                                   class="form-control form-control-lg" 
+                                   placeholder="Enter author name" required>
+                        </div>
+
+                        <!-- Genre -->
+                        <div class="mb-3">
+                            <label for="genre" class="form-label fw-semibold">Genre</label>
+                            <select id="genre" name="genre" class="form-select form-select-lg" required>
+                                <option selected disabled>Select a Genre</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Science">Science</option>
+                            </select>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-book"></i> Submit
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
         </div>
-
-        <div class="mb-4">
-            <label for="author" class="block text-gray-700 text-sm font-bold mb-2">Author</label>
-            <input type="text" id="author" name="author" value="{{ old('author') }}" required
-                   class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-        </div>
-
-        <div class="mb-6">
-            <label for="genre_id" class="block text-gray-700 text-sm font-bold mb-2">Genre</label>
-            <select name="genre_id" id="genre_id" required
-                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                <option value="">Select a Genre</option>
-                @foreach($genres as $genre)
-                    <option value="{{ $genre->id }}" {{ old('genre_id') == $genre->id ? 'selected' : '' }}>
-                        {{ $genre->name }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-
-        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
-            Submit
-        </button>
-    </form>
+    </div>
+</div>
 @endsection
+

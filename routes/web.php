@@ -23,6 +23,7 @@ Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show')
 Route::get('/books/{book}/edit', [BookController::class, 'edit'])->name('books.edit');
 Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
 Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
+Route::get('/home', [BookController::class, 'home'])->name('home');
 
 // You could also use the single line below, which does the same thing as all the lines above!
 // Route::resource('books', BookController::class);
